@@ -9,7 +9,8 @@ services:
     volumes:
       - ./:/var/www
       - vendor_data:/var/www/vendor
-      - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+      # - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+      - /var/www/test_apps:/var/www/storage/app/public:delegated
     networks:
       - laravel
 
@@ -22,7 +23,8 @@ services:
     volumes:
       - ./public:/var/www/public
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+      # - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+      - /var/www/test_apps:/var/www/storage/app/public:delegated
     networks:
       - laravel
     depends_on:
