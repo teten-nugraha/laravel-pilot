@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - vendor_data:/var/www/vendor
+      - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+    networks:
+      - laravel
+
+  nginx:
+    image: nginx:alpine
+    container_name: laravel-nginx
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./public:/var/www/public
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - /c/Users/tennu/Documents/RND/Laravel:/var/www/storage/app/public:delegated
+    networks:
+      - laravel
+    depends_on:
+      - app
+
+networks:
+  laravel:
+    driver: bridge
+
+volumes:
+  vendor_data:
+    driver: local
